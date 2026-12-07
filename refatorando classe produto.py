@@ -73,3 +73,27 @@ class ProdutoPerecivel(Produto):     #Herda de produto
             
 pp1 = ProdutoPerecivel("Doritos", 5, 10, date(2027, 9, 20))
 pp1.exibir()
+
+class ProdutoEletronico(Produto):
+    def __init__(self, nome, preco, estoque, garantia_meses):
+        super().__init__(nome, preco, estoque)
+        self.__garantia = ""
+        self.set_garantia_meses(garantia_meses)
+
+    def get_garantia_meses(self):
+        return self.__garantia
+
+    def set_garantia_meses(self, meses):
+        if meses >= 0:
+            self.__garantia = meses
+        else:
+            print("garantia_meses deve ser um valor positivo")
+
+    def exibir(self):
+        super().exibir()
+        print(f"garantia: {self.get_garantia_meses()}")
+
+Tv = ProdutoEletronico("Televisão 50 polegadas", 3000, 50, 7)
+Tv.exibir()
+
+print("-" * 40)
